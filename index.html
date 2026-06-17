@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elora — Little Traditions, Timeless Elegance</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <span class="logo-name">ELORA</span>
+    <span class="logo-tag">Little Traditions, Timeless Elegance</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">Our Story</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <button class="nav-icon-btn" onclick="window.location='cart.html'" title="Cart">
+      🛍️
+      <span class="cart-badge" style="display:none">0</span>
+    </button>
+    <button class="nav-icon-btn" id="add-product-btn" title="Add Product">＋</button>
+  </div>
+  <button class="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav">
+  <a href="index.html">Home</a>
+  <a href="shop.html">Shop</a>
+  <a href="about.html">Our Story</a>
+  <a href="contact.html">Contact</a>
+  <a href="cart.html">🛍️ Cart</a>
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="page-content">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <span class="line"></span>
+        <span class="section-label">New Eid Collection 2025</span>
+      </div>
+      <h1 class="hero-title">
+        Little<br><em>Royals</em><br>Deserve<br>the Best
+      </h1>
+      <p class="hero-subtitle">Handcrafted ethnic magic for tiny hearts</p>
+      <p class="hero-desc">
+        From embroidered lehengas to dreamy party gowns — every stitch at Elora is woven with love, tradition, and a touch of fairytale.
+      </p>
+      <div class="hero-cta">
+        <a href="shop.html" class="btn btn-primary">✨ Explore Collection</a>
+        <a href="about.html" class="btn btn-outline">Our Story</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span>500+</span>
+          <p>Happy families</p>
+        </div>
+        <div class="hero-stat">
+          <span>80+</span>
+          <p>Styles curated</p>
+        </div>
+        <div class="hero-stat">
+          <span>5★</span>
+          <p>Avg. rating</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-right-bg"></div>
+      <div class="hero-image-grid">
+        <div class="hero-img-card tall">
+          <div class="img-placeholder grad-1">
+            <span style="font-size:5rem">🌸</span>
+            <p>Lehenga Sets</p>
+          </div>
+        </div>
+        <div class="hero-img-card">
+          <div class="img-placeholder grad-4">
+            <span style="font-size:3.5rem">✨</span>
+            <p>Eid Wear</p>
+          </div>
+        </div>
+        <div class="hero-img-card">
+          <div class="img-placeholder grad-3">
+            <span style="font-size:3.5rem">💚</span>
+            <p>Casual Ethnic</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-float-tag tag-1">
+        <span class="icon">🎀</span>
+        <div>
+          <strong>New Arrivals</strong>
+          <span>Eid 2025 Collection</span>
+        </div>
+      </div>
+      <div class="hero-float-tag tag-2">
+        <span class="icon">🌟</span>
+        <div>
+          <strong>Free Shipping</strong>
+          <span>Orders above PKR 3000</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-strip">
+    <div class="marquee-track" id="marquee-track">
+      <!-- duplicated for seamless loop -->
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="section">
+    <div class="section-header">
+      <span class="script-tag">Browse by occasion</span>
+      <h2>Our Collections</h2>
+      <p>Every little girl's dream wardrobe — from everyday ethnic to bridal luxury</p>
+    </div>
+    <div class="categories-grid">
+      <div class="category-card" onclick="window.location='shop.html?cat=Festive Lehenga Sets'">
+        <div class="cat-bg img-placeholder grad-1" style="position:absolute;inset:0;">
+          <span style="font-size:4rem">🌸</span>
+        </div>
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <h3>Festive Lehenga Sets</h3>
+          <span>12 styles</span>
+          <div class="arrow-btn">→</div>
+        </div>
+      </div>
+      <div class="category-card" onclick="window.location='shop.html?cat=Eid Collection'">
+        <div class="cat-bg img-placeholder grad-4" style="position:absolute;inset:0;">
+          <span style="font-size:4rem">🌙</span>
+        </div>
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <h3>Eid Collection</h3>
+          <span>8 styles</span>
+          <div class="arrow-btn">→</div>
+        </div>
+      </div>
+      <div class="category-card" onclick="window.location='shop.html?cat=Casual Ethnic Wear'">
+        <div class="cat-bg img-placeholder grad-3" style="position:absolute;inset:0;">
+          <span style="font-size:4rem">🌿</span>
+        </div>
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <h3>Casual Ethnic Wear</h3>
+          <span>15 styles</span>
+          <div class="arrow-btn">→</div>
+        </div>
+      </div>
+      <div class="category-card" onclick="window.location='shop.html?cat=Party Dresses'">
+        <div class="cat-bg img-placeholder grad-2" style="position:absolute;inset:0;">
+          <span style="font-size:4rem">🎉</span>
+        </div>
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <h3>Party Dresses</h3>
+          <span>10 styles</span>
+          <div class="arrow-btn">→</div>
+        </div>
+      </div>
+      <div class="category-card" onclick="window.location='shop.html?cat=Bridal Mini Collection'">
+        <div class="cat-bg img-placeholder grad-5" style="position:absolute;inset:0;">
+          <span style="font-size:4rem">👑</span>
+        </div>
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <h3>Bridal Mini</h3>
+          <span>6 styles</span>
+          <div class="arrow-btn">→</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section" style="background:var(--ivory); padding-top: var(--section-gap); padding-bottom: var(--section-gap);">
+    <div class="section-header">
+      <span class="script-tag">Our favourites</span>
+      <h2>Featured Pieces</h2>
+      <p>Handpicked by our stylists for the season's most enchanting looks</p>
+    </div>
+    <div class="products-grid" id="featured-products">
+      <div class="loading">Loading beautiful pieces…</div>
+    </div>
+    <div style="text-align:center; margin-top:44px;">
+      <a href="shop.html" class="btn btn-outline">View All Styles →</a>
+    </div>
+  </section>
+
+  <!-- PROMO BANNER -->
+  <section style="padding: var(--section-gap) 0;">
+    <div class="promo-banner">
+      <div class="promo-bg"></div>
+      <div class="promo-content">
+        <span class="script-tag">Limited time offer</span>
+        <h2>Eid Special —<br>Up to 30% Off</h2>
+        <p>Dress your little one in the finest ethnic couture this festive season. Free gift wrapping on all orders above PKR 5,000.</p>
+        <a href="shop.html?cat=Eid Collection" class="btn btn-primary">Shop Eid Collection ✨</a>
+      </div>
+      <div class="promo-deco">🌙</div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="script-tag">What parents say</span>
+      <h2>Little Stars, Happy Families</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="t-quote">"</div>
+        <p class="t-text">My daughter absolutely refused to take off her Elora lehenga after Eid. The quality is breathtaking — soft on the skin and so beautifully made.</p>
+        <div class="t-stars">★★★★★</div>
+        <div class="t-author">
+          <div class="t-avatar" style="background:var(--blush-light)">🌸</div>
+          <div>
+            <strong>Sana R.</strong>
+            <span>Lahore</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-quote">"</div>
+        <p class="t-text">I ordered the Ivory Bridal Mini Gown for my niece's walima and it was simply the most precious thing. Everyone couldn't stop taking photos!</p>
+        <div class="t-stars">★★★★★</div>
+        <div class="t-author">
+          <div class="t-avatar" style="background:var(--lavender-light)">💜</div>
+          <div>
+            <strong>Mariam K.</strong>
+            <span>Karachi</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-quote">"</div>
+        <p class="t-text">Fast delivery, stunning packaging, and the dress looked even better in person. Elora is now our go-to boutique for every occasion. Highly recommend!</p>
+        <div class="t-stars">★★★★★</div>
+        <div class="t-author">
+          <div class="t-avatar" style="background:var(--mint-light)">🌿</div>
+          <div>
+            <strong>Hina M.</strong>
+            <span>Islamabad</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <span class="script-tag">Stay in the loop</span>
+    <h2>Be the First to Know</h2>
+    <p>New collections, exclusive offers, and styling tips — straight to your inbox.</p>
+    <form class="newsletter-form" onsubmit="return false;">
+      <input type="email" placeholder="your@email.com" />
+      <button type="submit">Subscribe</button>
+    </form>
+  </section>
+
+</div><!-- end page-content -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-name">ELORA</div>
+      <span class="logo-tag">Little Traditions, Timeless Elegance</span>
+      <p>A boutique ethnic kidswear brand crafting heirloom-quality dresses for little ones who deserve to feel like royalty on every occasion.</p>
+      <div class="social-links">
+        <a class="social-link" href="#" title="Instagram">📷</a>
+        <a class="social-link" href="#" title="Facebook">📘</a>
+        <a class="social-link" href="#" title="Pinterest">📌</a>
+        <a class="social-link" href="#" title="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="shop.html">All Products</a></li>
+        <li><a href="shop.html?cat=Festive Lehenga Sets">Lehenga Sets</a></li>
+        <li><a href="shop.html?cat=Eid Collection">Eid Collection</a></li>
+        <li><a href="shop.html?cat=Party Dresses">Party Dresses</a></li>
+        <li><a href="shop.html?cat=Bridal Mini Collection">Bridal Mini</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="about.html">Our Story</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Care Instructions</a></li>
+        <li><a href="#">Shipping Info</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Policies</h4>
+      <ul>
+        <li><a href="#">Returns & Exchange</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Elora Boutique. All rights reserved.</p>
+    <p style="font-family: var(--font-script); color: var(--text-soft); font-size: 0.9rem;">Made with 🌸 for little royals</p>
+  </div>
+</footer>
+
+<!-- ADD PRODUCT MODAL -->
+<div class="modal-overlay" id="add-product-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Add New Product</h3>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <form id="add-product-form">
+      <div class="form-group">
+        <label>Product Name *</label>
+        <input type="text" name="name" placeholder="e.g. Rose Garden Lehenga" required />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Category *</label>
+          <select name="category" required>
+            <option value="">Select category</option>
+            <option>Festive Lehenga Sets</option>
+            <option>Eid Collection</option>
+            <option>Casual Ethnic Wear</option>
+            <option>Party Dresses</option>
+            <option>Bridal Mini Collection</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Badge</label>
+          <select name="badge">
+            <option value="">None</option>
+            <option value="new">New</option>
+            <option value="bestseller">Bestseller</option>
+            <option value="sale">Sale</option>
+            <option value="luxury">Luxury</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Price (PKR) *</label>
+          <input type="number" name="price" placeholder="3500" min="0" required />
+        </div>
+        <div class="form-group">
+          <label>Old Price (PKR)</label>
+          <input type="number" name="oldPrice" placeholder="Optional" min="0" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Emoji Icon</label>
+          <input type="text" name="emoji" placeholder="🌸" maxlength="4" />
+        </div>
+        <div class="form-group">
+          <label>Card Color</label>
+          <select name="gradient">
+            <option value="grad-1">Blush Pink</option>
+            <option value="grad-2">Lavender</option>
+            <option value="grad-3">Mint Green</option>
+            <option value="grad-4">Peach</option>
+            <option value="grad-5">Soft Rose</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea name="description" placeholder="Describe this beautiful piece…" rows="3"></textarea>
+      </div>
+      <button type="submit" class="form-submit">✨ Add Product</button>
+    </form>
+  </div>
+</div>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" title="Back to top">↑</button>
+
+<script src="script.js"></script>
+<script>
+  // Home page specific
+  function renderFeaturedProducts() {
+    const container = document.getElementById('featured-products');
+    if (!container) return;
+    const products = getProducts().slice(0, 4);
+    container.innerHTML = products.map(p => buildProductCard(p)).join('');
+  }
+
+  function initMarquee() {
+    const items = [
+      '🌸 Festive Lehenga Sets', '✨ Eid 2025 Collection', '💜 Party Dresses',
+      '👑 Bridal Mini Line', '🌿 Casual Ethnic Wear', '🎀 Free Gift Wrapping',
+      '🚀 Fast Delivery Across Pakistan', '🌙 New Arrivals Weekly'
+    ];
+    const track = document.getElementById('marquee-track');
+    if (!track) return;
+    const html = [...items, ...items].map(item =>
+      `<div class="marquee-item"><span class="marquee-dot"></span>${item}</div>`
+    ).join('');
+    track.innerHTML = html;
+  }
+
+  function initHomePage() {
+    renderFeaturedProducts();
+    initMarquee();
+  }
+</script>
+</body>
+</html>

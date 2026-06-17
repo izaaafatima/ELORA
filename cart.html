@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart — Elora Kidswear</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <span class="logo-name">ELORA</span>
+    <span class="logo-tag">Little Traditions, Timeless Elegance</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">Our Story</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <button class="nav-icon-btn" onclick="window.location='cart.html'" title="Cart">
+      🛍️
+      <span class="cart-badge" style="display:none">0</span>
+    </button>
+  </div>
+  <button class="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-nav">
+  <a href="index.html">Home</a>
+  <a href="shop.html">Shop</a>
+  <a href="about.html">Our Story</a>
+  <a href="contact.html">Contact</a>
+  <a href="cart.html">🛍️ Cart</a>
+</div>
+
+<div class="page-content">
+  <div class="cart-page">
+
+    <div class="breadcrumb" style="justify-content:flex-start; margin-bottom:20px;">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <span>Shopping Cart</span>
+    </div>
+
+    <h1>Your Cart <span id="cart-count-title" style="font-family:var(--font-body);font-size:1rem;color:var(--text-soft);font-weight:300;"></span></h1>
+
+    <div id="cart-main">
+      <!-- Rendered by JS -->
+    </div>
+
+  </div>
+
+  <!-- RECOMMENDED -->
+  <section class="section" style="padding-top:0;">
+    <div class="section-header">
+      <span class="script-tag">Complete the look</span>
+      <h2>You May Also Love</h2>
+    </div>
+    <div class="products-grid" id="recommended-products"></div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-name">ELORA</div>
+      <span class="logo-tag">Little Traditions, Timeless Elegance</span>
+      <p>A boutique ethnic kidswear brand for little royals.</p>
+      <div class="social-links">
+        <a class="social-link" href="#">📷</a>
+        <a class="social-link" href="#">📘</a>
+        <a class="social-link" href="#">📌</a>
+        <a class="social-link" href="#">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="shop.html">All Products</a></li>
+        <li><a href="shop.html?cat=Festive Lehenga Sets">Lehenga Sets</a></li>
+        <li><a href="shop.html?cat=Eid Collection">Eid Collection</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="about.html">Our Story</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Elora Boutique. All rights reserved.</p>
+  </div>
+</footer>
+
+<button class="back-to-top" title="Back to top">↑</button>
+
+<script src="script.js"></script>
+<script>
+  function renderCartPage() {
+    const cart = getCart();
+    const container = document.getElementById('cart-main');
+    const countTitle = document.getElementById('cart-count-title');
+
+    if (cart.length === 0) {
+      countTitle.textContent = '';
+      container.innerHTML = `
+        <div class="cart-empty">
+          <div class="empty-icon">🛍️</div>
+          <h3>Your cart is empty</h3>
+          <p>Discover our beautiful ethnic kidswear collection and add something special.</p>
+          <a href="shop.html" class="btn btn-primary">✨ Start Shopping</a>
+        </div>`;
+      return;
+    }
+
+    countTitle.textContent = `(${cart.reduce((s,i)=>s+i.qty,0)} items)`;
+
+    const subtotal = cart.reduce((s, item) => s + item.price * item.qty, 0);
+    const shipping = subtotal >= 3000 ? 0 : 250;
+    const total = subtotal + shipping;
+
+    const itemsHTML = cart.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-img">
+          <div class="img-placeholder ${item.gradient}" style="height:100%">
+            <span style="font-size:2.2rem">${item.emoji}</span>
+          </div>
+        </div>
+        <div class="cart-item-info">
+          <p class="item-category">${item.category}</p>
+          <h3><a href="product.html?id=${item.id}" style="color:inherit">${item.name}</a></h3>
+          <p class="item-size">Size: <strong>${item.size}</strong></p>
+          <div class="cart-item-controls">
+            <div class="qty-control">
+              <button onclick="changeItemQty('${item.id}','${item.size}', -1)">−</button>
+              <span>${item.qty}</span>
+              <button onclick="changeItemQty('${item.id}','${item.size}', 1)">+</button>
+            </div>
+            <button class="remove-btn" onclick="removeItem('${item.id}','${item.size}')">🗑 Remove</button>
+          </div>
+        </div>
+        <div class="cart-item-price">
+          <p class="item-price">${formatPrice(item.price * item.qty)}</p>
+          <p class="per-item">${formatPrice(item.price)} each</p>
+        </div>
+      </div>
+    `).join('');
+
+    container.innerHTML = `
+      <div class="cart-layout">
+        <div>
+          <div class="cart-items">${itemsHTML}</div>
+          <div style="margin-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <a href="shop.html" class="btn btn-outline" style="font-size:0.75rem">← Continue Shopping</a>
+            <button class="btn btn-soft" onclick="clearCart()" style="font-size:0.75rem">🗑 Clear Cart</button>
+          </div>
+        </div>
+        <div class="cart-summary">
+          <h3>Order Summary</h3>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span>${formatPrice(subtotal)}</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span>${shipping === 0 ? '<span style="color:#4BAF90">Free</span>' : formatPrice(shipping)}</span>
+          </div>
+          ${shipping > 0 ? `<p style="font-size:0.75rem;color:var(--text-soft);margin-top:-4px;">Add ${formatPrice(3000 - subtotal)} more for free shipping</p>` : '<p style="font-size:0.75rem;color:#4BAF90;margin-top:-4px;">🎉 You qualify for free shipping!</p>'}
+          <div class="promo-input-row">
+            <input type="text" id="promo-input" placeholder="Promo code" />
+            <button onclick="applyPromo()">Apply</button>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <span>${formatPrice(total)}</span>
+          </div>
+          <button class="checkout-btn" onclick="checkout()">Proceed to Checkout →</button>
+          <a href="shop.html" class="continue-shopping">← Continue Shopping</a>
+        </div>
+      </div>
+    `;
+  }
+
+  function changeItemQty(id, size, delta) {
+    const cart = getCart();
+    const idx = cart.findIndex(i => i.id === id && i.size === size);
+    if (idx > -1) {
+      const newQty = cart[idx].qty + delta;
+      if (newQty <= 0) {
+        cart.splice(idx, 1);
+      } else {
+        cart[idx].qty = newQty;
+      }
+      saveCart(cart);
+      renderCartPage();
+    }
+  }
+
+  function removeItem(id, size) {
+    removeFromCart(id, size);
+    renderCartPage();
+    showNotification('Item removed from cart');
+  }
+
+  function clearCart() {
+    if (confirm('Remove all items from your cart?')) {
+      saveCart([]);
+      renderCartPage();
+    }
+  }
+
+  function applyPromo() {
+    const code = document.getElementById('promo-input').value.trim().toUpperCase();
+    if (code === 'ELORA10') {
+      showNotification('🎉 10% discount applied!');
+    } else if (code === 'EID2025') {
+      showNotification('🌙 Eid special 15% off applied!');
+    } else {
+      showNotification('❌ Invalid promo code');
+    }
+  }
+
+  function checkout() {
+    showNotification('✅ Order placed! Thank you for shopping at Elora 🌸');
+    setTimeout(() => {
+      saveCart([]);
+      renderCartPage();
+    }, 2000);
+  }
+
+  function initCartPage() {
+    renderCartPage();
+    // Recommended
+    const products = getProducts().slice(0, 4);
+    const recContainer = document.getElementById('recommended-products');
+    if (recContainer) recContainer.innerHTML = products.map(p => buildProductCard(p)).join('');
+  }
+</script>
+</body>
+</html>
